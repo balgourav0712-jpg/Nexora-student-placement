@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block page_title %}Your career profile{% endblock %}
+{% block content %}
+<div class="section-hero"><span class="pill purple-pill">PROFILE</span><h2>Your career <em>identity.</em></h2><p>Keep your profile updated so job matching and skill recommendations stay relevant.</p></div>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+{% endwith %}
+<form method="post" class="panel profile-form">
+  <div class="form-grid">
+    <label>Full name<input name="name" value="{{ user['name'] }}"></label>
+    <label>Email<input value="{{ user['email'] }}" disabled></label>
+    <label>Branch<input name="branch" value="{{ user['branch'] }}"></label>
+    <label>Year<input name="year" value="{{ user['year'] }}"></label>
+    <label>CGPA<input name="cgpa" value="{{ user['cgpa'] }}"></label>
+    <label>Skills<input name="skills" value="{{ user['skills'] }}"></label>
+  </div>
+  <button class="btn primary">Save profile</button>
+</form>
+{% endblock %}

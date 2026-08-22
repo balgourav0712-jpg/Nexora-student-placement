@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block page_title %}Your personalized skill roadmap{% endblock %}
+{% block content %}
+<div class="section-hero"><span class="pill green-pill">SKILL GAP ENGINE</span><h2>Know exactly <em>what to learn next.</em></h2><p>Your roadmap is based on the skills most relevant to entry-level Software Engineer roles.</p></div>
+<div class="roadmap panel">
+  <div class="roadmap-head"><div><h3>Role readiness roadmap</h3><p>{{ percentage }}% of target skills currently matched.</p></div><b>{{ percentage }}% READY</b></div>
+  <div class="big-progress"><i style="width:{{ percentage }}%"></i></div>
+  <div class="timeline">
+  {% for item in roadmap %}
+    <div class="week {{ 'done' if item.status == 'done' else 'current' if loop.index == 1 else '' }}">
+      <i>{{ '✓' if item.status == 'done' else loop.index }}</i>
+      <div><b>{{ item.name }}</b><p>{{ 'Already present in your profile.' if item.status == 'done' else 'Add this skill through a project, course or practice set.' }}</p></div>
+      <span class="status-chip">{{ 'READY' if item.status == 'done' else 'FOCUS' }}</span>
+    </div>
+  {% endfor %}
+  </div>
+</div>
+{% endblock %}

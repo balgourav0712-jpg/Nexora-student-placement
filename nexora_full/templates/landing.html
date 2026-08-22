@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Nexora | Student Placement Intelligence{% endblock %}
+{% block content %}
+<section class="landing">
+  <div class="landing-grid"></div>
+  <div class="hero-landing">
+    <span class="pill cyan">AI-POWERED CAREER PLATFORM</span>
+    <h1>Build your career with<br><em>better signals.</em></h1>
+    <p>Nexora helps students analyze their resumes, find better role matches, close skill gaps and prepare for interviews in one workspace.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('register') }}" class="btn primary">Create free account →</a>
+      <a href="{{ url_for('login') }}" class="btn ghost">Sign in</a>
+    </div>
+    <div class="trust-row"><span>● Resume intelligence</span><span>● Job matching</span><span>● Interview practice</span></div>
+  </div>
+  <div class="landing-orbit">
+    <div class="planet-ring one"></div><div class="planet-ring two"></div><div class="planet-ring three"></div>
+    <div class="planet">
+      <span>NX</span><small>CAREER AI</small>
+    </div>
+    <span class="float-node node-a">CV</span><span class="float-node node-b">JOB</span><span class="float-node node-c">SKILL</span>
+  </div>
+</section>
+<section class="feature-strip">
+  <div><b>82/100</b><span>Readiness score</span></div>
+  <div><b>24</b><span>Role matches</span></div>
+  <div><b>17</b><span>Skills verified</span></div>
+  <div><b>12 days</b><span>Prep streak</span></div>
+</section>
+{% endblock %}

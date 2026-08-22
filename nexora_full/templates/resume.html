@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block page_title %}Resume intelligence center{% endblock %}
+{% block content %}
+<div class="section-hero"><span class="pill cyan">RESUME AI</span><h2>Make your resume <em>interview-ready.</em></h2><p>Upload your resume and Nexora scores it using simple recruiter and ATS-style signals.</p></div>
+
+<div class="resume-grid">
+  <div class="panel upload-panel">
+    <div class="upload-icon">↑</div>
+    <h3>Drop your resume here</h3>
+    <p>PDF, DOCX or TXT · Max 5 MB</p>
+    <input type="file" id="resumeFile" accept=".pdf,.docx,.txt" hidden>
+    <label for="resumeFile" class="btn primary">Choose file</label>
+    <div id="fileName" class="file-name">No file selected</div>
+    <button id="analyzeBtn" class="btn ghost full" style="margin-top:16px">Run AI analysis</button>
+  </div>
+
+  <div class="panel analysis-preview">
+    <span class="eyebrow">ANALYSIS RESULT</span>
+    <h3>Resume intelligence</h3>
+    <div class="score-ring"><span id="resumeScore">{{ resumes[0]['score'] if resumes else '--' }}</span><small>ATS SCORE</small></div>
+    <div id="analysisSkills" class="tags center-tags"></div>
+    <div id="analysisFeedback" class="feedback-box">Choose your file and run analysis.</div>
+  </div>
+</div>
+
+<div class="section-title"><div><span class="eyebrow">HISTORY</span><h3>Previous analyses</h3></div></div>
+<div class="panel table-panel">
+  {% if resumes %}
+  <table><thead><tr><th>File</th><th>Score</th><th>Feedback</th><th>Date</th></tr></thead><tbody>
+  {% for r in resumes %}
+  <tr><td>{{ r.filename }}</td><td><b class="score-text">{{ r.score }}/100</b></td><td>{{ r.feedback }}</td><td>{{ r.created_at }}</td></tr>
+  {% endfor %}
+  </tbody></table>
+  {% else %}
+  <p class="muted">No resume analyses yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const fileInput = document.getElementById("resumeFile");
+const fileName = document.getElementById("fileName");
+fileInput.addEventListener("change", () => {
+  fileName.textContent = fileInput.files[0] ? fileInput.files[0].name : "No file selected";
+});
+document.getElementById("analyzeBtn").addEventListener("click", async () => {
+  if (!fileInput.files.length) {
+    showToast("Choose a resume first.");
+    return;
+  }
+  const form = new FormData();
+  form.append("resume", fileInput.files[0]);
+  const button = document.getElementById("analyzeBtn");
+  button.disabled = true;
+  button.textContent = "Analyzing...";
+  try {
+    const response = await fetch("{{ url_for('resume_analyze') }}", { method: "POST", body: form });
+    const data = await response.json();
+    if (!data.ok) throw new Error(data.message || "Analysis failed.");
+    document.getElementById("resumeScore").textContent = data.score;
+    document.getElementById("analysisSkills").innerHTML = data.skills.map(s => `<span>${s}</span>`).join("");
+    document.getElementById("analysisFeedback").innerHTML = data.feedback.map(x => `<p>• ${x}</p>`).join("");
+    showToast("Resume analysis complete. Saving to history...");
+    setTimeout(() => window.location.reload(), 900);
+  } catch (error) {
+    showToast(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Run AI analysis";
+  }
+});
+</script>
+{% endblock %}

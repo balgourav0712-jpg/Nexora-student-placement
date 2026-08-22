@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block page_title %}Good morning, {{ user['name'].split()[0] }}.{% endblock %}
+{% block content %}
+<section class="hero-card">
+  <div class="hero-copy">
+    <span class="pill cyan">AI-POWERED CAREER COPILOT</span>
+    <h2>Turn your skills into<br><em>your next opportunity.</em></h2>
+    <p>Nexora analyzes your profile, maps your skill gaps and helps you prepare for the roles that fit you best.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="{{ url_for('resume') }}">Analyze my resume →</a>
+      <a class="btn ghost" href="{{ url_for('jobs') }}">Explore matched jobs</a>
+    </div>
+  </div>
+  <div class="orbit">
+    <div class="orbit-ring r1"></div><div class="orbit-ring r2"></div><div class="orbit-ring r3"></div>
+    <div class="orbit-core"><span>{{ readiness }}</span><small>READINESS</small></div>
+    <i class="orb-dot d1"></i><i class="orb-dot d2"></i><i class="orb-dot d3"></i>
+  </div>
+</section>
+
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-icon cyan-bg">↗</div><div><small>Placement Readiness</small><strong>{{ readiness }}<span>/100</span></strong><label class="up">Good baseline</label></div></div>
+  <div class="stat-card"><div class="stat-icon purple-bg">✦</div><div><small>Matched Roles</small><strong>24</strong><label>8 high-fit opportunities</label></div></div>
+  <div class="stat-card"><div class="stat-icon green-bg">✓</div><div><small>Skills Verified</small><strong>{{ user['skills'].split(',')|length if user['skills'] else 0 }}</strong><label>Role-based skills</label></div></div>
+  <div class="stat-card"><div class="stat-icon orange-bg">◷</div><div><small>Prep Streak</small><strong>12<span> days</span></strong><label class="up">Personal best</label></div></div>
+</div>
+
+<div class="content-grid">
+  <div class="panel">
+    <div class="panel-head"><div><span class="eyebrow">CAREER SIGNAL</span><h3>Readiness trajectory</h3></div><span class="pill">Last 6 months</span></div>
+    <div class="chart-wrap">
+      <svg viewBox="0 0 700 240" preserveAspectRatio="none" class="chart">
+        <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#52e6ff" stop-opacity=".28"/><stop offset="1" stop-color="#52e6ff" stop-opacity="0"/></linearGradient></defs>
+        <path class="gridline" d="M0 40H700M0 100H700M0 160H700M0 220H700"/>
+        <path class="area" d="M0 196 C55 190 70 174 120 178 S190 150 235 160 S295 126 340 137 S400 108 445 119 S500 82 545 94 S610 62 660 72 S685 55 700 48 V240H0Z"/>
+        <path class="line" d="M0 196 C55 190 70 174 120 178 S190 150 235 160 S295 126 340 137 S400 108 445 119 S500 82 545 94 S610 62 660 72 S685 55 700 48"/>
+        <circle cx="700" cy="48" r="5" class="point"/>
+      </svg>
+      <div class="chart-labels"><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><div><span class="eyebrow">NEXT BEST ACTION</span><h3>Close your skill gaps</h3></div></div>
+    {% for item in roadmap %}
+    <div class="skill-row">
+      <div class="skill-meta"><b>{{ item.name }}</b><span>{{ "READY" if item.status == "done" else "FOCUS" }}</span></div>
+      <div class="progress"><i style="width:{{ 100 if item.status == 'done' else 35 }}%"></i></div>
+    </div>
+    {% endfor %}
+    <a class="text-btn" href="{{ url_for('skills') }}">View personalized roadmap →</a>
+  </div>
+</div>
+
+<div class="section-title"><div><span class="eyebrow">RECOMMENDED</span><h3>Roles that match your profile</h3></div><a class="text-btn" href="{{ url_for('jobs') }}">View all 24 →</a></div>
+<div class="jobs-grid">
+{% for company, role, location, match, tags in jobs %}
+<article class="job-card">
+  <div class="company-logo">{{ company[0] }}</div>
+  <div class="job-main">
+    <div class="job-top"><span>Technology · Full time</span><b>{{ match }}% MATCH</b></div>
+    <h4>{{ role }}</h4><p>{{ company }} · {{ location }}</p>
+    <div class="tags">{% for tag in tags.split(', ') %}<span>{{ tag }}</span>{% endfor %}</div>
+  </div>
+  <button class="save" data-company="{{ company }}" data-role="{{ role }}">♡</button>
+</article>
+{% endfor %}
+</div>
+{% endblock %}

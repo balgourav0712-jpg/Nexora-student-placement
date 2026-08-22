@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+nexora.db
+.env
+static/uploads/*
+!.gitkeep

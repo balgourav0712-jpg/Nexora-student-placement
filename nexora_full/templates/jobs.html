@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block page_title %}Your matched opportunities{% endblock %}
+{% block content %}
+<div class="section-hero"><span class="pill purple-pill">JOB MATCH ENGINE</span><h2>Opportunities <em>picked for you.</em></h2><p>Matches are ranked using your current skill profile and a role-fit score.</p></div>
+<div class="filter-bar"><input id="jobSearch" placeholder="Search role or company..."><select id="locationFilter"><option value="">All locations</option><option>Bengaluru</option><option>Hyderabad</option><option>Pune</option><option>Chennai</option><option>Bhubaneswar</option></select></div>
+<div id="jobList" class="jobs-list">
+{% for company, role, location, match, tags in jobs %}
+<article class="job-card searchable-job" data-search="{{ company }} {{ role }} {{ location }} {{ tags }}">
+  <div class="company-logo">{{ company[0] }}</div>
+  <div class="job-main">
+    <div class="job-top"><span>Technology · Full time</span><b>{{ match }}% MATCH</b></div>
+    <h4>{{ role }}</h4><p>{{ company }} · {{ location }}</p>
+    <div class="tags">{% for tag in tags.split(', ') %}<span>{{ tag }}</span>{% endfor %}</div>
+  </div>
+  <button class="save" data-company="{{ company }}" data-role="{{ role }}">♡</button>
+</article>
+{% endfor %}
+</div>
+{% endblock %}

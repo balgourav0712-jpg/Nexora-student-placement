@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: nexora-placement-portal
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.4
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: UPLOAD_FOLDER
+        value: /tmp/nexora_uploads

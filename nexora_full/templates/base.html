@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Nexora{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+{% if session.get('user_id') %}
+<aside class="sidebar">
+  <a href="{{ url_for('dashboard') }}" class="brand"><span class="brand-mark">N</span><span>NEXORA</span></a>
+  <div class="side-label">WORKSPACE</div>
+  <nav>
+    <a class="nav-item {{ 'active' if request.endpoint == 'dashboard' }}" href="{{ url_for('dashboard') }}"><span>⌂</span> Dashboard</a>
+    <a class="nav-item {{ 'active' if request.endpoint == 'resume' }}" href="{{ url_for('resume') }}"><span>▤</span> Resume AI</a>
+    <a class="nav-item {{ 'active' if request.endpoint == 'jobs' }}" href="{{ url_for('jobs') }}"><span>◈</span> Job Match</a>
+    <a class="nav-item {{ 'active' if request.endpoint == 'skills' }}" href="{{ url_for('skills') }}"><span>◇</span> Skill Gap</a>
+    <a class="nav-item {{ 'active' if request.endpoint == 'interview' }}" href="{{ url_for('interview') }}"><span>◉</span> Interview Lab</a>
+    <a class="nav-item {{ 'active' if request.endpoint == 'coding' }}" href="{{ url_for('coding') }}"><span>⌘</span> Coding Arena</a>
+  </nav>
+  <div class="side-label">SYSTEM</div>
+  <nav>
+    <a class="nav-item {{ 'active' if request.endpoint == 'profile' }}" href="{{ url_for('profile') }}"><span>◎</span> Profile</a>
+    <a class="nav-item" href="{{ url_for('logout') }}"><span>⇥</span> Sign out</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="ai-status"><i></i><div><b>Nexora AI</b><small>Systems operational</small></div></div>
+    <div class="mini-profile"><div class="avatar">{{ user['name'][:2].upper() if user else 'NX' }}</div><div><b>{{ user['name'] if user else 'Student' }}</b><small>{{ user['year'] if user else 'Student' }}</small></div></div>
+  </div>
+</aside>
+{% endif %}
+
+<main class="{{ 'main' if session.get('user_id') else 'public-main' }}">
+  {% if session.get('user_id') %}
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">STUDENT INTELLIGENCE PLATFORM</div>
+      <h1>{% block page_title %}Nexora workspace{% endblock %}</h1>
+    </div>
+    <div class="top-actions">
+      <div class="search"><span>⌕</span><input id="siteSearch" placeholder="Search the workspace..."></div>
+      <a href="{{ url_for('profile') }}" class="profile-chip"><span class="avatar small">{{ user['name'][:2].upper() }}</span>{{ user['name'] }}</a>
+    </div>
+  </header>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

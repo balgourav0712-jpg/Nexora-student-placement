@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block page_title %}Interview preparation lab{% endblock %}
+{% block content %}
+<div class="section-hero"><span class="pill orange-pill">INTERVIEW LAB</span><h2>Practice like the <em>real thing.</em></h2><p>Run a compact mock session across technical, HR and behavioral questions.</p></div>
+<div class="interview-grid">
+  <div class="panel interview-start">
+    <div class="big-icon">◉</div><h3>Mock Interview</h3><p>5 questions · instant feedback</p>
+    <select id="roleSelect"><option>Software Engineer</option><option>Java Developer</option><option>Python Developer</option><option>Data Analyst</option></select>
+    <button class="btn primary full" id="startInterview">Start interview →</button>
+  </div>
+  <div class="panel">
+    <span class="eyebrow">RECENT PERFORMANCE</span>
+    <div class="metric-line"><b>Technical</b><strong>84%</strong></div><div class="progress"><i style="width:84%"></i></div>
+    <div class="metric-line"><b>Communication</b><strong>71%</strong></div><div class="progress"><i style="width:71%"></i></div>
+    <div class="metric-line"><b>Problem solving</b><strong>79%</strong></div><div class="progress"><i style="width:79%"></i></div>
+  </div>
+</div>
+
+<div id="interviewBox" class="panel interview-box" style="display:none">
+  <div class="panel-head"><div><span class="eyebrow">LIVE SESSION</span><h3 id="questionType">Technical</h3></div><span id="questionCount" class="pill">1 / 5</span></div>
+  <p id="questionText" class="question-text"></p>
+  <textarea id="answer" placeholder="Type your answer here..."></textarea>
+  <div class="interview-actions"><button class="btn primary" id="nextQuestion">Submit & continue →</button><button class="btn ghost" id="endInterview">End session</button></div>
+  <div id="feedback" class="feedback-box" style="display:none"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+let questions = [], current = 0;
+document.getElementById("startInterview").addEventListener("click", async () => {
+  const res = await fetch("/api/interview/start", {method:"POST"});
+  const data = await res.json();
+  questions = data.questions;
+  current = 0;
+  document.getElementById("interviewBox").style.display = "block";
+  loadQuestion();
+  showToast("Mock interview started.");
+});
+function loadQuestion(){
+  document.getElementById("questionType").textContent = questions[current].type;
+  document.getElementById("questionText").textContent = questions[current].question;
+  document.getElementById("questionCount").textContent = `${current + 1} / ${questions.length}`;
+  document.getElementById("answer").value = "";
+  document.getElementById("feedback").style.display = "none";
+}
+document.getElementById("nextQuestion").addEventListener("click", () => {
+  if (!document.getElementById("answer").value.trim()) { showToast("Write an answer first."); return; }
+  document.getElementById("feedback").style.display = "block";
+  document.getElementById("feedback").innerHTML = "<b>Practice feedback:</b> Keep your answer structured, mention your approach, and end with a concrete example.";
+  if (current < questions.length - 1) current++;
+  else document.getElementById("nextQuestion").textContent = "Session complete";
+  setTimeout(() => { if(current < questions.length) loadQuestion(); }, 1100);
+});
+document.getElementById("endInterview").addEventListener("click", () => {
+  document.getElementById("interviewBox").style.display = "none";
+  showToast("Interview session ended.");
+});
+</script>
+{% endblock %}

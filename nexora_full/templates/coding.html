@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block page_title %}Coding practice arena{% endblock %}
+{% block content %}
+<div class="section-hero"><span class="pill cyan">CODING ARENA</span><h2>Build confidence <em>one problem at a time.</em></h2><p>Role-focused practice with simple feedback and progress tracking.</p></div>
+<div class="coding-card panel">
+  <div class="problem-head"><span class="difficulty">{{ question.difficulty }}</span><span>{{ question.topic }} · {{ question.language }}</span><b>+{{ question.points }} XP</b></div>
+  <h3>{{ question.title }}</h3>
+  <p>{{ question.description }}</p>
+  <textarea id="codeEditor" class="code-editor">{{ question.starter }}</textarea>
+  <div class="coding-actions">
+    <button class="btn primary" id="runCode">Run solution</button>
+    <button class="btn ghost" id="showHint">View hint</button>
+    <span>1,284 students solved this</span>
+  </div>
+  <div id="codeResult" class="feedback-box" style="display:none"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById("runCode").addEventListener("click", async () => {
+  const code = document.getElementById("codeEditor").value;
+  const res = await fetch("/api/coding/run", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({code})});
+  const data = await res.json();
+  const box = document.getElementById("codeResult");
+  box.style.display = "block";
+  box.textContent = data.ok ? `${data.message} ${data.passed}/${data.total} sample tests passed.` : data.message;
+});
+document.getElementById("showHint").addEventListener("click", () => {
+  const box = document.getElementById("codeResult");
+  box.style.display = "block";
+  box.innerHTML = "<b>Hint:</b> Use a HashMap. Store each number as you scan the array and check whether target - current number was seen earlier.";
+});
+</script>
+{% endblock %}
